@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T08:09:42.689Z",
+  "updatedAt": "2026-12-30T08:09:54.765Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
@@ -215,36 +215,40 @@
     "FM-PTVD-723H": {
       "playerId": "FM-PTVD-723H",
       "nickname": "深海猎手640",
-      "coins": 29610,
-      "level": 3,
-      "xp": 60,
-      "totalCaught": 55,
-      "totalEarned": 11420,
+      "coins": 55610,
+      "level": 4,
+      "xp": 186,
+      "totalCaught": 100,
+      "totalEarned": 41220,
       "bestSingleWin": 4500,
       "fishStats": {
         "sardine": {
-          "caught": 16,
-          "gold": 1020
+          "caught": 32,
+          "gold": 5820
         },
         "clownfish": {
-          "caught": 28,
-          "gold": 3260
+          "caught": 35,
+          "gold": 4660
         },
         "turtle": {
-          "caught": 2,
-          "gold": 240
+          "caught": 7,
+          "gold": 6240
         },
         "angelfish": {
-          "caught": 8,
-          "gold": 2400
+          "caught": 17,
+          "gold": 12000
         },
         "swordfish": {
-          "caught": 1,
-          "gold": 4500
+          "caught": 2,
+          "gold": 9000
+        },
+        "puffer": {
+          "caught": 7,
+          "gold": 3500
         }
       },
       "lastDailyClaim": "",
-      "updatedAt": 1798618182491
+      "updatedAt": 1798618190167
     }
   }
 }
