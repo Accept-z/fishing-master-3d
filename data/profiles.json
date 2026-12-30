@@ -1,86 +1,94 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T07:44:18.590Z",
+  "updatedAt": "2026-12-30T07:44:30.624Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
       "nickname": "深海猎手723",
-      "coins": 32390,
-      "level": 2,
+      "coins": 35060,
+      "level": 3,
       "xp": 98,
-      "totalCaught": 13,
-      "totalEarned": 2090,
-      "bestSingleWin": 600,
+      "totalCaught": 37,
+      "totalEarned": 4310,
+      "bestSingleWin": 1200,
       "fishStats": {
         "angler": {
           "caught": 3,
           "gold": 900
         },
         "sardine": {
-          "caught": 1,
-          "gold": 30
+          "caught": 12,
+          "gold": 360
         },
         "clownfish": {
-          "caught": 4,
-          "gold": 80
+          "caught": 14,
+          "gold": 280
         },
         "jellyfish": {
           "caught": 1,
           "gold": 600
         },
         "turtle": {
-          "caught": 4,
-          "gold": 480
+          "caught": 5,
+          "gold": 720
+        },
+        "manta": {
+          "caught": 1,
+          "gold": 250
+        },
+        "bombcrab": {
+          "caught": 1,
+          "gold": 1200
         }
       },
       "lastDailyClaim": "2026-12-30",
-      "updatedAt": 1798616656907
+      "updatedAt": 1798616663297
     },
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
       "nickname": "深海猎手938",
-      "coins": 13215310,
-      "level": 20,
-      "xp": 461,
-      "totalCaught": 1159,
-      "totalEarned": 14586030,
-      "bestSingleWin": 360000,
+      "coins": 14817460,
+      "level": 21,
+      "xp": 442,
+      "totalCaught": 1298,
+      "totalEarned": 16314030,
+      "bestSingleWin": 450000,
       "fishStats": {
         "sardine": {
-          "caught": 415,
-          "gold": 1242030
+          "caught": 492,
+          "gold": 1473030
         },
         "manta": {
-          "caught": 17,
-          "gold": 575000
+          "caught": 18,
+          "gold": 600000
         },
         "clownfish": {
-          "caught": 289,
-          "gold": 578000
+          "caught": 312,
+          "gold": 624000
         },
         "angler": {
-          "caught": 41,
-          "gold": 936000
+          "caught": 43,
+          "gold": 972000
         },
         "angelfish": {
-          "caught": 104,
-          "gold": 1072000
+          "caught": 113,
+          "gold": 1192000
         },
         "turtle": {
-          "caught": 75,
-          "gold": 1188000
+          "caught": 78,
+          "gold": 1248000
         },
         "bombcrab": {
-          "caught": 22,
-          "gold": 1200000
+          "caught": 23,
+          "gold": 1240000
         },
         "jellyfish": {
-          "caught": 23,
-          "gold": 780000
+          "caught": 26,
+          "gold": 870000
         },
         "puffer": {
-          "caught": 121,
-          "gold": 605000
+          "caught": 137,
+          "gold": 685000
         },
         "swordfish": {
           "caught": 18,
@@ -95,12 +103,12 @@
           "gold": 250000
         },
         "goldshark": {
-          "caught": 11,
-          "gold": 1400000
+          "caught": 13,
+          "gold": 1800000
         },
         "kraken": {
-          "caught": 4,
-          "gold": 600000
+          "caught": 6,
+          "gold": 1200000
         },
         "goldtoad": {
           "caught": 5,
@@ -112,7 +120,7 @@
         }
       },
       "lastDailyClaim": "",
-      "updatedAt": 1798616658559
+      "updatedAt": 1798616670443
     },
     "FM-CTHC-KY7Y": {
       "playerId": "FM-CTHC-KY7Y",
