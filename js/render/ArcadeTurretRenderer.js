@@ -54,16 +54,16 @@ export class ArcadeTurretRenderer {
     ctx.save();
     ctx.translate(layout.x, py);
 
-    ctx.fillStyle = 'rgba(6, 20, 42, 0.42)';
+    ctx.fillStyle = 'rgba(8, 76, 138, 0.58)';
     ctx.beginPath();
     ctx.roundRect(-42, -13, 84, 26, 13);
     ctx.fill();
 
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(186, 230, 253, 0.24)';
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.55)';
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(224, 242, 254, 0.72)';
+    ctx.fillStyle = '#ffffff';
     ctx.font = '700 11px "Microsoft YaHei", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -99,12 +99,12 @@ export class ArcadeTurretRenderer {
       ctx.fill();
     }
 
-    ctx.fillStyle = 'rgba(4, 14, 32, 0.78)';
+    ctx.fillStyle = 'rgba(8, 66, 128, 0.78)';
     ctx.beginPath();
     ctx.arc(0, 0, 56, 0, Math.PI * 2);
     ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = state.frenzyActive ? '#fb923c' : isMe ? '#fbbf24' : 'rgba(186, 230, 253, 0.35)';
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = state.frenzyActive ? '#fb923c' : isMe ? '#fde047' : 'rgba(186, 230, 253, 0.55)';
     ctx.stroke();
 
     // 反向双层机甲能量涡轮环
@@ -235,10 +235,10 @@ export class ArcadeTurretRenderer {
     ctx.lineTo(cardX, cardY + cut);
     ctx.closePath();
 
-    ctx.fillStyle = state.frenzyActive ? 'rgba(68, 14, 14, 0.88)' : 'rgba(5, 16, 38, 0.86)';
+    ctx.fillStyle = state.frenzyActive ? 'rgba(153, 27, 27, 0.9)' : 'rgba(10, 74, 142, 0.88)';
     ctx.fill();
     ctx.lineWidth = 1.6;
-    ctx.strokeStyle = state.frenzyActive ? '#fb923c' : isMe ? '#fbbf24' : 'rgba(56, 189, 248, 0.45)';
+    ctx.strokeStyle = state.frenzyActive ? '#fde047' : isMe ? '#fde047' : 'rgba(125, 211, 252, 0.65)';
     ctx.stroke();
 
     // 左侧斜切高能指示条

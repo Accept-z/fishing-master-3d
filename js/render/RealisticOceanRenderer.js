@@ -6,72 +6,76 @@ import { STAGE } from '../../shared/constants.js';
 export const OCEAN_THEMES = {
   classic: {
     id: 'classic',
-    name: '3D 亚特兰蒂斯神殿',
-    desc: '4K 古神殿实景 + 实时 3D 立体柱群、旋转法阵与体积光束',
-    maps: ['bg_atlantis', 'bg_coral'],
-    filter: 'saturate(1.18) contrast(1.08) brightness(1.02)',
+    name: '阳光琉璃海湾',
+    desc: '明亮通透马尔代夫晴空海水 + 3D 阳光柱群与白金沙涟（默认）',
+    maps: ['bg_sand_photo', 'bg_coral'],
+    filter: 'saturate(1.22) contrast(1.06) brightness(1.18)',
+    multiplyTint: ['#0ea5e9', '#0369a1'],
     tintStops: [
-      [0, 'rgba(14, 165, 233, 0.12)'],
-      [0.58, 'rgba(3, 46, 98, 0.24)'],
-      [1, 'rgba(2, 10, 26, 0.68)']
+      [0, 'rgba(125, 243, 255, 0.22)'],
+      [0.58, 'rgba(14, 138, 212, 0.14)'],
+      [1, 'rgba(3, 56, 116, 0.36)']
     ],
-    accentPrimary: '#38bdf8',
-    accentSecondary: '#fbbf24',
-    pillarColor: '#0e3c66',
-    pillarRim: '#38bdf8',
-    causticAlpha: 0.17
+    accentPrimary: '#67e8f9',
+    accentSecondary: '#fde047',
+    pillarColor: '#1274b8',
+    pillarDark: 'rgba(7, 56, 108, 0.88)',
+    pillarRim: '#7dd3fc',
+    causticAlpha: 0.24
   },
   arcade: {
     id: 'arcade',
-    name: '3D 琉璃珊瑚秘境',
-    desc: '真实阳光热带沙涟海湾 + 3D 立体礁柱与发光珊瑚丛',
-    maps: ['bg_sand_photo', 'bg_reef_photo'],
-    filter: 'saturate(1.12) contrast(1.1) brightness(0.95)',
-    multiplyTint: ['#0a6b9e', '#032952'],
+    name: '晴空亚特兰蒂斯',
+    desc: '明亮湛蓝沉没古神殿 + 璀璨阳光水柱与 3D 旋转法阵',
+    maps: ['bg_coral', 'bg_atlantis'],
+    filter: 'saturate(1.28) contrast(1.08) brightness(1.28)',
     tintStops: [
-      [0, 'rgba(34, 211, 238, 0.16)'],
-      [0.58, 'rgba(6, 62, 114, 0.34)'],
-      [1, 'rgba(2, 14, 34, 0.72)']
+      [0, 'rgba(94, 234, 212, 0.22)'],
+      [0.58, 'rgba(12, 116, 188, 0.16)'],
+      [1, 'rgba(4, 48, 104, 0.38)']
     ],
-    accentPrimary: '#22d3ee',
-    accentSecondary: '#fb923c',
-    pillarColor: '#0a4a6e',
+    accentPrimary: '#38bdf8',
+    accentSecondary: '#fde047',
+    pillarColor: '#1574b2',
+    pillarDark: 'rgba(8, 52, 98, 0.86)',
     pillarRim: '#67e8f9',
-    causticAlpha: 0.16
+    causticAlpha: 0.22
   },
   palace: {
     id: 'palace',
-    name: '3D 东海翡翠龙宫',
-    desc: '翡翠玉海 + 3D 盘龙金柱、宫灯微光与黄金符文地阵',
+    name: '碧波翡翠龙宫',
+    desc: '阳光翠绿热带碧海 + 温润鎏金 3D 玉柱与祥云法阵',
     maps: ['bg_lagoon_photo', 'bg_coral'],
-    filter: 'saturate(1.08) contrast(1.1) brightness(0.84) hue-rotate(8deg)',
+    filter: 'saturate(1.18) contrast(1.06) brightness(1.14)',
     tintStops: [
-      [0, 'rgba(45, 212, 191, 0.14)'],
-      [0.55, 'rgba(6, 48, 68, 0.38)'],
-      [1, 'rgba(2, 16, 26, 0.74)']
+      [0, 'rgba(110, 231, 183, 0.2)'],
+      [0.58, 'rgba(13, 148, 136, 0.14)'],
+      [1, 'rgba(6, 72, 92, 0.36)']
     ],
-    accentPrimary: '#fbbf24',
-    accentSecondary: '#34d399',
-    pillarColor: '#093d45',
-    pillarRim: '#fde047',
-    causticAlpha: 0.16
+    accentPrimary: '#fde047',
+    accentSecondary: '#5eead4',
+    pillarColor: '#0f766e',
+    pillarDark: 'rgba(8, 66, 78, 0.86)',
+    pillarRim: '#fef08a',
+    causticAlpha: 0.22
   },
   cyber: {
     id: 'cyber',
-    name: '3D 星渊霓虹峡谷',
-    desc: '深海暗夜峡谷 + 3D 全息棱晶能量柱与赛博电光矩阵',
+    name: '炫彩珊瑚秘境',
+    desc: '明艳深海珊瑚礁摄影 + 蓝紫琉璃 3D 发光晶柱',
     maps: ['bg_reef_photo', 'bg_atlantis'],
-    filter: 'saturate(1.25) contrast(1.14) brightness(0.88) hue-rotate(20deg)',
+    filter: 'saturate(1.32) contrast(1.08) brightness(1.32)',
     tintStops: [
-      [0, 'rgba(139, 92, 246, 0.16)'],
-      [0.55, 'rgba(18, 18, 66, 0.42)'],
-      [1, 'rgba(4, 6, 24, 0.8)']
+      [0, 'rgba(125, 211, 252, 0.2)'],
+      [0.58, 'rgba(29, 78, 216, 0.18)'],
+      [1, 'rgba(15, 36, 98, 0.42)']
     ],
     accentPrimary: '#c084fc',
-    accentSecondary: '#22d3ee',
-    pillarColor: '#1e1145',
+    accentSecondary: '#38bdf8',
+    pillarColor: '#2c4aa8',
+    pillarDark: 'rgba(22, 34, 92, 0.86)',
     pillarRim: '#e879f9',
-    causticAlpha: 0.18
+    causticAlpha: 0.22
   }
 };
 
@@ -215,11 +219,22 @@ export class RealisticOceanRenderer {
     if (mapKey === 'bg_sand_photo' && theme.multiplyTint) {
       ctx.save();
       ctx.globalCompositeOperation = 'multiply';
-      const oceanG = ctx.createRadialGradient(cw * 0.5, ch * 0.45, 80, cw * 0.5, ch * 0.5, cw * 0.68);
-      oceanG.addColorStop(0, '#38bdf8');
+      const oceanG = ctx.createRadialGradient(cw * 0.5, ch * 0.44, 120, cw * 0.5, ch * 0.5, cw * 0.72);
+      oceanG.addColorStop(0, '#7dd3fc');
       oceanG.addColorStop(0.5, theme.multiplyTint[0]);
       oceanG.addColorStop(1, theme.multiplyTint[1]);
       ctx.fillStyle = oceanG;
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.restore();
+
+      // 阳光海面清新通透高光提亮层，呈现出马尔代夫晴空碧海的清爽明丽感！
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const sunLift = ctx.createRadialGradient(cw * 0.5, ch * 0.42, 40, cw * 0.5, ch * 0.45, cw * 0.58);
+      sunLift.addColorStop(0, 'rgba(125, 243, 255, 0.32)');
+      sunLift.addColorStop(0.55, 'rgba(56, 189, 248, 0.16)');
+      sunLift.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = sunLift;
       ctx.fillRect(0, 0, cw, ch);
       ctx.restore();
     }
@@ -525,7 +540,7 @@ export class RealisticOceanRenderer {
   _render3DPerimeterStructures(ctx, theme, { bossActive = false } = {}) {
     const glowAccent = bossActive ? '#fb923c' : theme.pillarRim;
 
-    // A. 3D 立体摇曳水草丛
+    // A. 3D 立体摇曳碧绿海草丛（明亮清新热带海藻色调）
     for (const k of this.kelpClusters) {
       const bx = k.x - this.camX * 22;
       const by = k.y - this.camY * 14;
@@ -538,7 +553,7 @@ export class RealisticOceanRenderer {
         const swayY = Math.cos(this.time * 1.3 + k.phase + i) * 10;
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(13, 148, 136, 0.44)';
+        ctx.strokeStyle = 'rgba(20, 184, 166, 0.56)';
         ctx.lineWidth = 7 - i * 0.8;
         ctx.lineCap = 'round';
         ctx.beginPath();
@@ -551,8 +566,7 @@ export class RealisticOceanRenderer {
         );
         ctx.stroke();
 
-        // 水草叶尖微光
-        ctx.strokeStyle = 'rgba(94, 234, 212, 0.35)';
+        ctx.strokeStyle = 'rgba(167, 243, 208, 0.52)';
         ctx.lineWidth = 2.2;
         ctx.stroke();
         ctx.restore();
@@ -567,14 +581,14 @@ export class RealisticOceanRenderer {
       const topR = p.r * top.scale;
       const pulse = 0.65 + 0.35 * Math.sin(this.time * 2.6 + p.phase);
 
-      // 柱体底部投射阴影
+      // 柱体底部清爽蔚蓝阴影（拒绝厚重乌黑阴影）
       ctx.save();
-      ctx.fillStyle = 'rgba(1, 8, 22, 0.52)';
+      ctx.fillStyle = 'rgba(3, 38, 82, 0.34)';
       ctx.beginPath();
-      ctx.ellipse(bx + 14, by + 18, p.r * 1.38, p.r * 1.25, 0, 0, Math.PI * 2);
+      ctx.ellipse(bx + 14, by + 18, p.r * 1.35, p.r * 1.22, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 柱身真实 3D 双面受光棱柱多边形（零每帧 createLinearGradient，立体切面更锐利且满帧 60FPS！）
+      // 柱身真实 3D 双面受光棱柱多边形（明亮清透海底礁柱，立体不暗沉！）
       const dx = top.x - bx;
       const dy = top.y - by;
       const dist = Math.hypot(dx, dy) || 1;
@@ -591,8 +605,8 @@ export class RealisticOceanRenderer {
       ctx.closePath();
       ctx.fill();
 
-      // 背光暗面（形成强烈 3D 立体体积光影！）
-      ctx.fillStyle = 'rgba(3, 14, 34, 0.92)';
+      // 背光面（晴朗深蓝而非乌黑色）
+      ctx.fillStyle = theme.pillarDark || 'rgba(7, 56, 108, 0.88)';
       ctx.beginPath();
       ctx.moveTo(bx, by);
       ctx.lineTo(top.x, top.y);
@@ -602,38 +616,36 @@ export class RealisticOceanRenderer {
       ctx.fill();
 
       // 柱身中央高光棱线
-      ctx.strokeStyle = 'rgba(186, 230, 253, 0.28)';
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(224, 248, 255, 0.42)';
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(bx, by);
       ctx.lineTo(top.x, top.y);
       ctx.stroke();
 
-      // 3D 柱顶立体冠面（带古神殿雕环或发光能量水晶核！）
+      // 3D 柱顶立体冠面（明澈蓝金晶石感）
       if (p.type === 'pillar') {
-        ctx.fillStyle = '#0c2c52';
+        ctx.fillStyle = '#0e5b96';
         ctx.beginPath();
         ctx.arc(top.x, top.y, topR, 0, Math.PI * 2);
         ctx.fill();
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2.4;
         ctx.strokeStyle = glowAccent;
-        ctx.globalAlpha = 0.72 * pulse;
+        ctx.globalAlpha = 0.82 * pulse;
         ctx.stroke();
 
-        // 柱顶发光符文核心
-        ctx.globalAlpha = 0.45 * pulse;
+        ctx.globalAlpha = 0.55 * pulse;
         ctx.fillStyle = glowAccent;
         ctx.beginPath();
         ctx.arc(top.x, top.y, topR * 0.46, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 0.9;
+        ctx.globalAlpha = 0.95;
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.arc(top.x, top.y, topR * 0.16, 0, Math.PI * 2);
+        ctx.arc(top.x, top.y, topR * 0.18, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // 3D 六边形发光能量晶柱顶面
-        ctx.fillStyle = 'rgba(12, 54, 96, 0.9)';
+        ctx.fillStyle = 'rgba(14, 116, 178, 0.88)';
         ctx.beginPath();
         for (let i = 0; i < 6; i++) {
           const a = (i * Math.PI) / 3 + this.time * 0.3 + p.phase;
