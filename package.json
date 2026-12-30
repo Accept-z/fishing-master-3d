@@ -1,0 +1,19 @@
+{
+  "name": "fishing-master-multiplayer",
+  "version": "2.0.0",
+  "description": "捕鱼达人 2.5D 写实电玩城六人联机网页游戏 (Render 部署版)",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

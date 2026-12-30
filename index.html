@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>千炮捕鱼 3D · 东海神龙六人联机大厅</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="in-lobby">
+  <div id="game-app">
+    <!-- 100% 全屏铺满 3D 实景海面画布（大厅状态下作为动态 3D 深海背景实时渲染！） -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ==================== 游戏内战斗 HUD 容器（进房后显示） ==================== -->
+    <div id="gameplay-hud" class="gameplay-hud hidden">
+      <!-- 左上角流金机甲信息坞 -->
+      <div class="arcade-corner-tl">
+        <div class="arcade-dock room-dock">
+          <div class="room-code-group">
+            <span class="tag-label">房号</span>
+            <strong id="ui-room-code">----</strong>
+          </div>
+          <div class="dock-sep"></div>
+          <button id="btn-copy-invite" class="dock-mini-btn gold-btn" title="复制好友直达邀请链接">邀请</button>
+          <button id="btn-open-lobby" class="dock-mini-btn" title="退出房间返回主大厅">大厅</button>
+        </div>
+
+        <button id="btn-loot-switch" class="loot-mode-switch" title="房主随时切换大鱼/BOSS奖励分配规则">
+          <span class="switch-opt active" id="opt-mode-steal">街机抢鱼</span>
+          <span class="switch-opt" id="opt-mode-coop">合作分红</span>
+        </button>
+
+        <div class="ocean-clock-chip">
+          <span class="online-dot" id="ui-net-dot"></span>
+          <span id="ui-wave-timer">鱼潮 01:15</span>
+          <span class="chip-dot">·</span>
+          <span class="ping-tag" id="ui-ping">1ms</span>
+          <span class="chip-dot">·</span>
+          <span class="fps-tag" id="ui-fps">60 FPS</span>
+        </div>
+      </div>
+
+      <!-- 右上角双分组高能控制坞 -->
+      <div class="arcade-corner-tr">
+        <div class="arcade-dock summon-dock">
+          <button id="btn-random-event" class="dock-action-btn purple-tint" title="立即触发随机深海奇遇事件">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+            <span>奇遇</span>
+          </button>
+          <button id="btn-spawn-tide" class="dock-action-btn cyan-tint" title="召唤海底鱼潮阵型">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>
+            <span>鱼潮</span>
+          </button>
+          <button id="btn-spawn-boss" class="dock-action-btn crimson-tint" title="轮流召唤 300 倍东海黄金神龙 / 250 倍黄金双髻鲨王">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.6 6.2L21 9l-5 4.4 1.5 6.6L12 16.6 6.5 20 8 13.4 3 9l6.4-.8z"/></svg>
+            <span>神龙</span>
+          </button>
+        </div>
+
+        <div class="arcade-dock util-dock">
+          <button id="btn-theme" class="dock-action-btn" title="实时切换 4 套 3D 实景海底画风">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a4 4 0 0 0 0 8 3 3 0 0 1 0 6"/></svg>
+            <span>画风</span>
+          </button>
+          <button id="btn-rank" class="dock-action-btn" title="同桌 6 人实时富豪榜">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+            <span>排行</span>
+          </button>
+          <button id="btn-pokedex" class="dock-action-btn gold-tint" title="16 种 3D 生物图鉴与音效试听 (B)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h6M8 11h6"/></svg>
+            <span>图鉴</span>
+          </button>
+          <div class="dock-sep"></div>
+          <button id="btn-sound" class="dock-action-btn icon-only" title="音效与背景乐开关 (M)">
+            <span id="ui-sound-icon" class="sound-svg-wrap">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 左侧高燃实时滚分 JACKPOT 彩金池徽章 -->
+      <div id="ui-jackpot-card" class="jackpot-crest">
+        <div class="jackpot-sheen"></div>
+        <div class="jackpot-head">
+          <span class="jackpot-dot"></span>
+          <span>JACKPOT 彩金池</span>
+        </div>
+        <strong class="jackpot-value" id="ui-jackpot-num">8,886,420</strong>
+        <div class="jackpot-sub">神龙 300x · 最高千万爆金</div>
+      </div>
+
+      <!-- 右侧高能机甲核心技能坞 -->
+      <aside class="arcade-side-skills">
+        <button class="arcade-skill-orb orb-freeze" id="skill-freeze" title="全屏冰冻 6.5 秒 (Q)">
+          <span class="orb-key">Q</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#bae6fd" stroke-width="2"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+          <span class="orb-label">冰冻</span>
+          <span class="skill-cd-mask hidden" id="cd-freeze">14s</span>
+        </button>
+
+        <button class="arcade-skill-orb orb-lock" id="skill-lock" title="精准锁定大鱼 12 秒 (W)">
+          <span class="orb-key">W</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fde047" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          <span class="orb-label">锁定</span>
+          <span class="skill-cd-mask hidden" id="cd-lock">12s</span>
+        </button>
+
+        <button class="arcade-skill-orb orb-frenzy" id="skill-frenzy" title="三发狂暴弹幕 9 秒 (E)">
+          <span class="orb-key">E</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="#fb923c"><path d="M13.5 2s.5 3.5-2 6c-2.2 2.2-4.5 3.8-4.5 7a6 6 0 0 0 12 0c0-3.5-2.2-6.2-3.5-7.5 0 2-1.2 3-1.2 3S15.5 6.5 13.5 2z"/></svg>
+          <span class="orb-label">狂暴</span>
+          <span class="skill-cd-mask hidden" id="cd-frenzy">14s</span>
+        </button>
+
+        <div class="side-rail-sep"></div>
+
+        <button class="arcade-skill-orb orb-auto" id="btn-autofire" title="自动连续开火 (A)">
+          <span class="orb-key">A</span>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#34d399" stroke-width="2.2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          <span class="orb-label">自动</span>
+        </button>
+
+        <button class="arcade-skill-orb orb-emote" id="btn-emote-toggle" title="同桌快捷喊话">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#e9d5ff" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <span class="orb-label">喊话</span>
+        </button>
+      </aside>
+
+      <!-- 底部机甲火力控制台 -->
+      <div class="arcade-gunner-strip" id="ui-gunner-strip">
+        <div class="vault-mini" id="ui-coin-target">
+          <span class="vault-seat-tag" id="ui-my-seat">1号位</span>
+          <span class="vault-lv">Lv.<strong id="ui-level">1</strong></span>
+          <div class="vault-coin-group">
+            <svg class="coin-svg-icon" viewBox="0 0 24 24" width="16" height="16">
+              <circle cx="12" cy="12" r="10" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+              <circle cx="12" cy="12" r="6.5" fill="none" stroke="#fde047" stroke-width="1.2" opacity="0.8"/>
+              <text x="12" y="15.8" text-anchor="middle" font-size="10.5" font-weight="900" fill="#451a03">¥</text>
+            </svg>
+            <strong class="vault-coins" id="ui-coins">20,000</strong>
+          </div>
+          <div class="mini-xp-track"><div class="mini-xp-fill" id="ui-xp-fill"></div></div>
+          <span class="combo-pill hidden" id="ui-combo-pill">x<span id="ui-combo-num">2</span></span>
+        </div>
+
+        <div class="gunner-controls">
+          <button id="btn-cannon-down" class="cannon-step-btn" title="降低炮倍 (滚轮/-)">−</button>
+          <div class="cannon-tier-display">
+            <span class="cannon-tier-name" id="ui-cannon-name">10炮 疾风速射炮</span>
+            <strong class="cannon-tier-cost"><span id="ui-cannon-cost">10</span> 币/发</strong>
+          </div>
+          <button id="btn-cannon-up" class="cannon-step-btn up-btn" title="提升炮倍 (滚轮/+)">+</button>
+        </div>
+
+        <div class="laser-bar-wrap">
+          <div class="laser-progress">
+            <div class="laser-fill" id="ui-laser-fill" style="width: 40%"></div>
+            <span class="laser-text" id="ui-laser-text">激光 40%</span>
+          </div>
+          <button id="btn-laser" class="laser-fire-btn" disabled title="满能量按空格发射毁灭激光">
+            激光 <kbd>Space</kbd>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 套画风主题一键切换浮窗 -->
+      <div id="panel-theme" class="floating-popover theme-popover hidden">
+        <div class="popover-head">
+          <strong>选择 3D 实景海底画风</strong>
+          <span>实时秒切</span>
+        </div>
+        <div id="theme-list" class="theme-list"></div>
+      </div>
+
+      <!-- 同桌排行 & 喊话浮窗 -->
+      <div id="panel-rank" class="floating-popover rank-popover hidden">
+        <div class="popover-head">
+          <strong>本桌实时金币榜 (最多6人)</strong>
+          <span id="ui-rank-count">1 / 6 人</span>
+        </div>
+        <div id="rank-list" class="rank-list"></div>
+      </div>
+
+      <div id="panel-emotes" class="floating-popover emote-popover hidden">
+        <div class="emote-grid" id="emote-grid"></div>
+      </div>
+
+      <!-- 全局统一通知区 -->
+      <div class="overlay-banners">
+        <div class="hud-center-stack">
+          <div id="event-status-bar" class="event-status-bar hidden">
+            <div class="event-status-content">
+              <span class="event-pill-badge">奇遇</span>
+              <strong id="ui-event-title">深海狂欢双倍场</strong>
+              <span id="ui-event-desc">全房捕获金币直接翻倍 ×2</span>
+              <b id="ui-event-time">18s</b>
+            </div>
+            <div class="event-timer-track"><div class="event-timer-fill" id="ui-event-fill" style="width: 100%"></div></div>
+          </div>
+
+          <div id="boss-hp-bar" class="boss-hp-bar hidden">
+            <div class="boss-hp-head">
+              <span id="ui-boss-title">东海黄金神龙 · 300倍至尊BOSS</span>
+              <span id="ui-boss-break">破甲暴击蓄力 0%</span>
+            </div>
+            <div class="boss-hp-track">
+              <div class="boss-hp-fill" id="ui-boss-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="lock-hint" class="lock-hint-pill hidden">
+            锁定已开启：点击任意大鱼、神龙或鲨王自动追踪穿透打击
+          </div>
+
+          <div id="toast-bar" class="toast-bar hidden"></div>
+
+          <div id="banner-boss" class="alert-banner boss-alert hidden">
+            <div class="hazard-stripe top"></div>
+            <div class="alert-titles">
+              <span class="alert-kicker">WARNING // HIGH-VALUE BOSS</span>
+              <strong id="ui-boss-banner-title">高能预警 · 300倍 东海黄金神龙 降临海域！</strong>
+              <span>全桌千炮集火锁定 · 赢取满屏金币大喷泉</span>
+            </div>
+            <div class="hazard-stripe bottom"></div>
+          </div>
+
+          <div id="banner-tide" class="alert-banner tide-alert hidden">
+            <div class="alert-titles">
+              <span class="alert-kicker">SPECIAL EVENT // LIVE</span>
+              <strong id="ui-tide-title">深海鱼潮来临！</strong>
+              <span id="ui-tide-sub">巨浪冲刷切换海域，整齐鱼阵即将抵达</span>
+            </div>
+          </div>
+
+          <div id="banner-relief" class="relief-toast hidden">
+            <strong>破产救济金准备中</strong>
+            <span><b id="ui-relief-sec">4</b> 秒后免费补发 <b>+5,000</b> 历史金币</span>
+          </div>
+        </div>
+
+        <div id="fever-badge" class="fever-badge hidden">
+          <div class="fever-count" id="ui-fever-count">10 HIT!</div>
+          <div class="fever-sub" id="ui-fever-sub">狂热 FEVER · 爆率+18%</div>
+        </div>
+
+        <div id="megawin-wheel" class="megawin-container hidden">
+          <div class="megawin-rays"></div>
+          <div class="megawin-ring">
+            <div class="megawin-tag" id="ui-megawin-tag">超级爆金</div>
+            <div class="megawin-fish" id="ui-megawin-fish">东海黄金神龙</div>
+            <div class="megawin-Gold" id="ui-megawin-coins">+10,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 全屏沉浸式 3D 电玩城主大厅 ==================== -->
+    <div id="modal-lobby" class="grand-lobby-screen">
+      <div class="grand-lobby-shell">
+        <!-- 大厅顶部品牌与个人云档案栏 -->
+        <header class="grand-lobby-topbar">
+          <div class="lobby-brand-group">
+            <div class="brand-emblem">
+              <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+                <circle cx="14" cy="14" r="12" stroke="#fbbf24" stroke-width="2" fill="rgba(245,158,11,0.16)"/>
+                <path d="M7 14c3-5 11-5 14 0-3 5-11 5-14 0z" fill="#fde047"/>
+                <circle cx="17" cy="13.5" r="1.6" fill="#0f172a"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">千炮捕鱼 3D <span>东海神龙联机厅</span></h1>
+              <div class="brand-meta-row">
+                <span class="storage-pill" id="lobby-storage-badge">
+                  <i class="storage-dot"></i>
+                  <span id="lobby-storage-text">云端存档连接中...</span>
+                </span>
+                <span class="online-pill" id="lobby-online-count">全服在线 0 人</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lobby-player-strip">
+            <div class="lobby-nick-box">
+              <span class="nick-label">船长名</span>
+              <input id="input-nickname" type="text" maxlength="14" placeholder="输入昵称" />
+            </div>
+
+            <div class="lobby-wallet-box">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <circle cx="12" cy="12" r="10" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+                <text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#451a03">¥</text>
+              </svg>
+              <strong id="lobby-history-coins">20,000</strong>
+              <small id="lobby-history-lv">Lv.1</small>
+            </div>
+
+            <button id="btn-daily-bonus" class="lobby-action-btn gold-pulse-btn" title="每日免费领取 10,000 金币并写入云端">
+              <span>每日领金 +1万</span>
+            </button>
+
+            <button id="btn-lobby-pokedex" class="lobby-action-btn" title="查看 16 种 3D 海洋图鉴">
+              <span>16种图鉴</span>
+            </button>
+
+            <button id="btn-close-lobby" class="modal-close-btn hidden" title="返回当前渔场">✕</button>
+          </div>
+        </header>
+
+        <!-- 好友邀请提示 / 大厅通知 / 报错条 -->
+        <div id="lobby-invite-banner" class="lobby-invite-banner hidden"></div>
+        <div id="lobby-toast" class="lobby-toast hidden"></div>
+        <div id="lobby-error" class="lobby-error hidden"></div>
+
+        <!-- 大厅核心双栏布局：左侧 3 大场次 + 好友开黑 | 右侧 GitHub 云端全服富豪榜 & 跨设备存档码 -->
+        <div class="grand-lobby-body">
+          <main class="lobby-main-stage">
+            <!-- 1. 三大精选 3D 主题渔场卡片 -->
+            <section class="lobby-section">
+              <div class="section-head">
+                <h2>精选 3D 联机渔场 <span>最多 6 人同桌 · 实时同步 · 自由换座</span></h2>
+                <button id="btn-quick-join" class="quick-match-pill">⚡ 一键秒配开炮</button>
+              </div>
+
+              <div class="arena-cards-grid">
+                <div class="arena-card arena-coral" data-arena-code="8888">
+                  <div class="arena-bg" style="background-image:url('./assets/bg/coral_reef.png')"></div>
+                  <div class="arena-overlay">
+                    <div class="arena-top-row">
+                      <span class="arena-badge cyan">新手爆金</span>
+                      <span class="arena-pop" id="arena-pop-8888">0 / 6 人</span>
+                    </div>
+                    <div class="arena-info">
+                      <h3>珊瑚浅湾 · 欢乐场</h3>
+                      <p>推荐 10~100炮 · 街机抢鱼 · 节奏明快轻松涨金</p>
+                    </div>
+                    <div class="arena-foot">
+                      <span class="arena-code">房号 8888</span>
+                      <button class="arena-enter-btn" data-join-code="8888">立即出战</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arena-card arena-ruins" data-arena-code="6666">
+                  <div class="arena-bg" style="background-image:url('./assets/bg/atlantis.jpg')"></div>
+                  <div class="arena-overlay">
+                    <div class="arena-top-row">
+                      <span class="arena-badge purple">奇遇频发</span>
+                      <span class="arena-pop" id="arena-pop-6666">0 / 6 人</span>
+                    </div>
+                    <div class="arena-info">
+                      <h3>深海遗迹 · 千炮场</h3>
+                      <p>推荐 50~500炮 · 街机抢鱼 · 美人鱼/金蟾高能出没</p>
+                    </div>
+                    <div class="arena-foot">
+                      <span class="arena-code">房号 6666</span>
+                      <button class="arena-enter-btn" data-join-code="6666">立即出战</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arena-card arena-dragon" data-arena-code="9999">
+                  <div class="arena-bg" style="background-image:url('./assets/bg/reef_photo.jpg')"></div>
+                  <img class="arena-dragon-art" src="./assets/sprites/shenlong.png" alt="东海黄金神龙" />
+                  <div class="arena-overlay">
+                    <div class="arena-top-row">
+                      <span class="arena-badge gold">300倍神龙 · 合作分红</span>
+                      <span class="arena-pop" id="arena-pop-9999">0 / 6 人</span>
+                    </div>
+                    <div class="arena-info">
+                      <h3>神龙禁域 · 至尊场</h3>
+                      <p>推荐 100~1000炮 · 合作分红 · 齐心屠龙狂爆千万金</p>
+                    </div>
+                    <div class="arena-foot">
+                      <span class="arena-code">房号 9999</span>
+                      <button class="arena-enter-btn gold" data-join-code="9999">屠龙出战</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. 好友开黑组队区（按房号加入 + 公开房列表 + 创建 6 人专属房） -->
+            <section class="lobby-multiplayer-grid">
+              <div class="lobby-card">
+                <div class="card-title-row">
+                  <h3>按房号入座 & 在线房间</h3>
+                  <button id="btn-refresh-rooms" class="text-link-btn">刷新房间</button>
+                </div>
+                <div class="join-code-row">
+                  <input id="input-room-code" type="text" maxlength="6" placeholder="输入 4 位好友房间号 (如 8888)" />
+                  <button id="btn-join-code" class="primary-btn">按房号入座</button>
+                </div>
+                <div id="public-rooms-list" class="public-rooms-list"></div>
+              </div>
+
+              <div class="lobby-card">
+                <h3>创建 6 人好友专属房</h3>
+                <div class="form-field">
+                  <input id="input-room-name" type="text" maxlength="18" placeholder="自定义房间名称，如：周末千炮包场" />
+                </div>
+
+                <div class="mode-radio-cards">
+                  <label class="mode-card selected" id="card-mode-steal">
+                    <input type="radio" name="create-loot-mode" value="steal" checked />
+                    <strong>街机抢鱼模式</strong>
+                    <span>最后一击独吞全额彩金，刺激截胡！</span>
+                  </label>
+                  <label class="mode-card" id="card-mode-coop">
+                    <input type="radio" name="create-loot-mode" value="coop" />
+                    <strong>合作分红模式</strong>
+                    <span>大鱼/BOSS 最后一击 70%，助攻分 30%！</span>
+                  </label>
+                </div>
+
+                <div class="create-foot-row">
+                  <label class="checkbox-row">
+                    <input id="input-room-public" type="checkbox" checked />
+                    <span>大厅公开可见</span>
+                  </label>
+                  <button id="btn-create-room" class="gold-cta-btn">创建房间并开局</button>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <!-- 右侧：全服云端富豪榜 + GitHub 跨设备存档码 -->
+          <aside class="lobby-right-sidebar">
+            <div class="lobby-card leaderboard-card">
+              <div class="card-title-row">
+                <h3>全服富豪榜 <span>云端排行</span></h3>
+                <span class="lb-count" id="lobby-lb-count">TOP 12</span>
+              </div>
+              <div id="lobby-leaderboard" class="leaderboard-list">
+                <div class="lb-empty">正在加载全服云端排行榜...</div>
+              </div>
+            </div>
+
+            <div class="lobby-card cloud-sync-card">
+              <div class="card-title-row">
+                <h3>跨设备云存档码</h3>
+                <button id="btn-copy-cloud-id" class="text-link-btn">复制存档码</button>
+              </div>
+              <div class="cloud-id-display">
+                <span>我的存档码</span>
+                <strong id="lobby-cloud-id">FM-0000-0000</strong>
+              </div>
+              <div class="cloud-restore-row">
+                <input id="input-restore-id" type="text" maxlength="32" placeholder="输入旧设备存档码恢复金币" />
+                <button id="btn-restore-cloud" class="primary-btn">恢复</button>
+              </div>
+              <p class="cloud-tip">部署到 Render 并配置 GitHub 仓库后，金币、等级与 16 种图鉴将自动持久保存在 GitHub 仓库。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- 海洋生物图鉴与动物声音试听弹窗 -->
+    <div id="modal-pokedex" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-window">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <h2>海洋生物图鉴与动物音效试听 (16 种)</h2>
+            <p>点击任意生物卡片上的「试听」可播放其专属录音 · 含美人鱼、聚宝黄金蟾、深海巨章与 300 倍东海黄金神龙</p>
+          </div>
+          <button id="btn-close-pokedex" class="modal-close-btn">✕</button>
+        </div>
+
+        <div class="stats-summary-row">
+          <div class="stat-chip">
+            <span>历史累计捕获</span>
+            <strong id="stat-total-caught">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span>历史累计赢金</span>
+            <strong id="stat-total-earned">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span>单次最高爆金</span>
+            <strong id="stat-best-win">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span>已解锁图鉴</span>
+            <strong id="stat-unlocked">0 / 16</strong>
+          </div>
+        </div>
+
+        <div id="pokedex-grid" class="pokedex-grid"></div>
+
+        <div class="modal-footer">
+          <span class="controls-tip">操作：鼠标/触屏瞄准连发 · 滚轮或 <kbd>1</kbd>~<kbd>7</kbd> 换炮倍 · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> 技能 · <kbd>Space</kbd> 毁灭激光</span>
+          <button id="btn-reset-save" class="danger-outline-btn">重置历史存档</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

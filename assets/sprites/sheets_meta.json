@@ -1,0 +1,74 @@
+{
+  "clownfish": {
+    "id": "clownfish",
+    "frames": 8,
+    "cellW": 105,
+    "cellH": 72
+  },
+  "sardine": {
+    "id": "sardine",
+    "frames": 8,
+    "cellW": 132,
+    "cellH": 74
+  },
+  "puffer": {
+    "id": "puffer",
+    "frames": 8,
+    "cellW": 120,
+    "cellH": 58
+  },
+  "angelfish": {
+    "id": "angelfish",
+    "frames": 8,
+    "cellW": 190,
+    "cellH": 84
+  },
+  "turtle": {
+    "id": "turtle",
+    "frames": 8,
+    "cellW": 135,
+    "cellH": 145
+  },
+  "angler": {
+    "id": "angler",
+    "frames": 8,
+    "cellW": 160,
+    "cellH": 70
+  },
+  "manta": {
+    "id": "manta",
+    "frames": 8,
+    "cellW": 210,
+    "cellH": 260
+  },
+  "jellyfish": {
+    "id": "jellyfish",
+    "frames": 8,
+    "cellW": 220,
+    "cellH": 88
+  },
+  "bombcrab": {
+    "id": "bombcrab",
+    "frames": 8,
+    "cellW": 124,
+    "cellH": 45
+  },
+  "swordfish": {
+    "id": "swordfish",
+    "frames": 8,
+    "cellW": 285,
+    "cellH": 97
+  },
+  "goldshark": {
+    "id": "goldshark",
+    "frames": 8,
+    "cellW": 300,
+    "cellH": 140
+  },
+  "dragonboss": {
+    "id": "dragonboss",
+    "frames": 8,
+    "cellW": 300,
+    "cellH": 140
+  }
+}

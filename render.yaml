@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: fishing-master-3d-online
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # 以下 4 项用于将玩家金币、等级与图鉴持久化存入你的 GitHub 仓库（避免 Render 免费实例休眠丢存档）
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_REPO
+        sync: false
+      - key: GITHUB_BRANCH
+        value: data
+      - key: GITHUB_DATA_PATH
+        value: data/profiles.json
