@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T07:44:43.125Z",
+  "updatedAt": "2026-12-30T07:44:55.364Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
@@ -47,16 +47,16 @@
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
       "nickname": "深海猎手938",
-      "coins": 16520760,
+      "coins": 16544760,
       "level": 22,
-      "xp": 609,
-      "totalCaught": 1413,
-      "totalEarned": 18071030,
+      "xp": 641,
+      "totalCaught": 1421,
+      "totalEarned": 18095030,
       "bestSingleWin": 600000,
       "fishStats": {
         "sardine": {
-          "caught": 553,
-          "gold": 1656030
+          "caught": 561,
+          "gold": 1680030
         },
         "manta": {
           "caught": 19,
@@ -120,7 +120,7 @@
         }
       },
       "lastDailyClaim": "",
-      "updatedAt": 1798616682667
+      "updatedAt": 1798616683463
     },
     "FM-CTHC-KY7Y": {
       "playerId": "FM-CTHC-KY7Y",
