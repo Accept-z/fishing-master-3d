@@ -1,40 +1,40 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T08:00:43.891Z",
+  "updatedAt": "2026-12-30T08:01:32.462Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
       "nickname": "深海猎手723",
-      "coins": 55430,
-      "level": 7,
-      "xp": 262,
-      "totalCaught": 136,
-      "totalEarned": 21380,
+      "coins": 62710,
+      "level": 8,
+      "xp": 295,
+      "totalCaught": 161,
+      "totalEarned": 27460,
       "bestSingleWin": 2400,
       "fishStats": {
         "angler": {
-          "caught": 9,
-          "gold": 2340
+          "caught": 12,
+          "gold": 3060
         },
         "sardine": {
           "caught": 32,
           "gold": 960
         },
         "clownfish": {
-          "caught": 38,
-          "gold": 760
+          "caught": 41,
+          "gold": 820
         },
         "jellyfish": {
           "caught": 2,
           "gold": 900
         },
         "turtle": {
-          "caught": 17,
-          "gold": 2280
+          "caught": 22,
+          "gold": 3000
         },
         "manta": {
-          "caught": 3,
-          "gold": 1000
+          "caught": 5,
+          "gold": 1750
         },
         "bombcrab": {
           "caught": 3,
@@ -45,24 +45,24 @@
           "gold": 2000
         },
         "kraken": {
-          "caught": 1,
-          "gold": 1500
+          "caught": 2,
+          "gold": 3000
         },
         "puffer": {
-          "caught": 17,
-          "gold": 850
+          "caught": 19,
+          "gold": 950
         },
         "mermaid": {
           "caught": 1,
           "gold": 1600
         },
         "angelfish": {
-          "caught": 9,
-          "gold": 1040
+          "caught": 17,
+          "gold": 1920
         },
         "swordfish": {
-          "caught": 2,
-          "gold": 1350
+          "caught": 3,
+          "gold": 2700
         },
         "goldtoad": {
           "caught": 1,
@@ -70,7 +70,7 @@
         }
       },
       "lastDailyClaim": "2026-12-30",
-      "updatedAt": 1798617642489
+      "updatedAt": 1798617690411
     },
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
