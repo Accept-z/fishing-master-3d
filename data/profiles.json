@@ -1,1 +1,19 @@
-{"version":2,"updatedAt":"2026-12-30T07:30:00.000Z","profiles":{}}
+{
+  "version": 2,
+  "updatedAt": "2026-12-30T07:37:13.776Z",
+  "profiles": {
+    "FM-7XW4-XVB5": {
+      "playerId": "FM-7XW4-XVB5",
+      "nickname": "深海猎手723",
+      "coins": 30000,
+      "level": 1,
+      "xp": 0,
+      "totalCaught": 0,
+      "totalEarned": 0,
+      "bestSingleWin": 0,
+      "fishStats": {},
+      "lastDailyClaim": "2026-12-30",
+      "updatedAt": 1798616233313
+    }
+  }
+}
