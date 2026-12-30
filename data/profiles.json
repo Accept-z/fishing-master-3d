@@ -1,44 +1,44 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T07:54:10.823Z",
+  "updatedAt": "2026-12-30T08:00:43.891Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
       "nickname": "深海猎手723",
-      "coins": 48690,
-      "level": 6,
-      "xp": 249,
-      "totalCaught": 111,
-      "totalEarned": 15690,
-      "bestSingleWin": 2000,
+      "coins": 55430,
+      "level": 7,
+      "xp": 262,
+      "totalCaught": 136,
+      "totalEarned": 21380,
+      "bestSingleWin": 2400,
       "fishStats": {
         "angler": {
-          "caught": 4,
-          "gold": 1080
+          "caught": 9,
+          "gold": 2340
         },
         "sardine": {
-          "caught": 27,
-          "gold": 810
+          "caught": 32,
+          "gold": 960
         },
         "clownfish": {
-          "caught": 30,
-          "gold": 600
+          "caught": 38,
+          "gold": 760
         },
         "jellyfish": {
           "caught": 2,
           "gold": 900
         },
         "turtle": {
-          "caught": 16,
-          "gold": 2160
+          "caught": 17,
+          "gold": 2280
         },
         "manta": {
-          "caught": 2,
-          "gold": 750
+          "caught": 3,
+          "gold": 1000
         },
         "bombcrab": {
-          "caught": 2,
-          "gold": 1600
+          "caught": 3,
+          "gold": 2400
         },
         "goldshark": {
           "caught": 1,
@@ -49,8 +49,8 @@
           "gold": 1500
         },
         "puffer": {
-          "caught": 15,
-          "gold": 750
+          "caught": 17,
+          "gold": 850
         },
         "mermaid": {
           "caught": 1,
@@ -61,12 +61,16 @@
           "gold": 1040
         },
         "swordfish": {
+          "caught": 2,
+          "gold": 1350
+        },
+        "goldtoad": {
           "caught": 1,
-          "gold": 900
+          "gold": 2400
         }
       },
       "lastDailyClaim": "2026-12-30",
-      "updatedAt": 1798617249416
+      "updatedAt": 1798617642489
     },
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
