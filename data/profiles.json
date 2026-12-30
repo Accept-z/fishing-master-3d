@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T07:42:29.795Z",
+  "updatedAt": "2026-12-30T07:42:41.799Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
@@ -18,94 +18,134 @@
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
       "nickname": "深海猎手938",
-      "coins": 1883210,
-      "level": 8,
-      "xp": 63,
-      "totalCaught": 142,
-      "totalEarned": 2071030,
-      "bestSingleWin": 250000,
+      "coins": 3140060,
+      "level": 10,
+      "xp": 152,
+      "totalCaught": 258,
+      "totalEarned": 3493030,
+      "bestSingleWin": 360000,
       "fishStats": {
         "sardine": {
-          "caught": 39,
-          "gold": 114030
+          "caught": 84,
+          "gold": 249030
         },
         "manta": {
           "caught": 4,
           "gold": 150000
         },
         "clownfish": {
-          "caught": 13,
-          "gold": 26000
+          "caught": 49,
+          "gold": 98000
         },
         "angler": {
-          "caught": 5,
-          "gold": 126000
+          "caught": 11,
+          "gold": 270000
         },
         "angelfish": {
-          "caught": 29,
-          "gold": 304000
+          "caught": 32,
+          "gold": 328000
         },
         "turtle": {
-          "caught": 24,
-          "gold": 336000
+          "caught": 25,
+          "gold": 348000
         },
         "bombcrab": {
-          "caught": 5,
-          "gold": 280000
+          "caught": 8,
+          "gold": 440000
         },
         "jellyfish": {
-          "caught": 4,
-          "gold": 120000
+          "caught": 5,
+          "gold": 180000
         },
         "puffer": {
-          "caught": 14,
-          "gold": 70000
+          "caught": 30,
+          "gold": 150000
         },
         "swordfish": {
-          "caught": 2,
-          "gold": 135000
+          "caught": 3,
+          "gold": 180000
         },
         "mermaid": {
-          "caught": 2,
-          "gold": 160000
+          "caught": 3,
+          "gold": 240000
         },
         "dragonboss": {
           "caught": 1,
           "gold": 250000
+        },
+        "goldshark": {
+          "caught": 1,
+          "gold": 100000
+        },
+        "kraken": {
+          "caught": 1,
+          "gold": 150000
+        },
+        "goldtoad": {
+          "caught": 1,
+          "gold": 360000
         }
       },
       "lastDailyClaim": "",
-      "updatedAt": 1798616549770
+      "updatedAt": 1798616561765
     },
     "FM-CTHC-KY7Y": {
       "playerId": "FM-CTHC-KY7Y",
       "nickname": "深海猎手278",
-      "coins": 20370,
-      "level": 1,
-      "xp": 58,
-      "totalCaught": 7,
-      "totalEarned": 480,
-      "bestSingleWin": 120,
+      "coins": 27880,
+      "level": 4,
+      "xp": 192,
+      "totalCaught": 56,
+      "totalEarned": 7100,
+      "bestSingleWin": 1000,
       "fishStats": {
         "sardine": {
-          "caught": 2,
-          "gold": 120
+          "caught": 18,
+          "gold": 600
         },
         "turtle": {
-          "caught": 2,
-          "gold": 240
+          "caught": 7,
+          "gold": 1080
         },
         "clownfish": {
-          "caught": 2,
-          "gold": 40
+          "caught": 9,
+          "gold": 180
         },
         "angelfish": {
+          "caught": 11,
+          "gold": 1200
+        },
+        "puffer": {
+          "caught": 5,
+          "gold": 250
+        },
+        "jellyfish": {
           "caught": 1,
-          "gold": 80
+          "gold": 900
+        },
+        "angler": {
+          "caught": 1,
+          "gold": 540
+        },
+        "bombcrab": {
+          "caught": 1,
+          "gold": 400
+        },
+        "goldshark": {
+          "caught": 1,
+          "gold": 1000
+        },
+        "manta": {
+          "caught": 1,
+          "gold": 500
+        },
+        "swordfish": {
+          "caught": 1,
+          "gold": 450
         }
       },
       "lastDailyClaim": "",
-      "updatedAt": 1798616549668
+      "updatedAt": 1798616561615
     }
   }
 }
