@@ -1,15 +1,15 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T08:01:32.462Z",
+  "updatedAt": "2026-12-30T08:01:44.516Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
       "nickname": "深海猎手723",
-      "coins": 62710,
+      "coins": 62750,
       "level": 8,
-      "xp": 295,
-      "totalCaught": 161,
-      "totalEarned": 27460,
+      "xp": 301,
+      "totalCaught": 163,
+      "totalEarned": 27500,
       "bestSingleWin": 2400,
       "fishStats": {
         "angler": {
@@ -21,8 +21,8 @@
           "gold": 960
         },
         "clownfish": {
-          "caught": 41,
-          "gold": 820
+          "caught": 43,
+          "gold": 860
         },
         "jellyfish": {
           "caught": 2,
@@ -70,7 +70,7 @@
         }
       },
       "lastDailyClaim": "2026-12-30",
-      "updatedAt": 1798617690411
+      "updatedAt": 1798617692517
     },
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
