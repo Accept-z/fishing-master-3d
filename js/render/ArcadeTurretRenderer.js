@@ -86,49 +86,46 @@ export class ArcadeTurretRenderer {
     ctx.save();
     ctx.translate(layout.x, layout.y);
 
-    // 1. 高能 3D 立体电磁涡轮光盘（高倍炮/狂暴时极速旋转并喷射电浆光环！）
+    // 1. 精致 3D 鎏金皇家机械炮台基座（立体金属倒角 + 双层旋转能量环）
     ctx.save();
     const isHighTier = (state.tierIndex || 0) >= 4;
     const spinSpeed = state.frenzyActive ? 3.8 : isHighTier ? 1.8 : 0.75;
 
-    // 底层轻量热能光晕（零每帧渐变分配，6 人满座开火同样丝滑）
+    // 柔和海面底座光晕
     if (isMe || isHighTier || state.frenzyActive) {
-      ctx.fillStyle = state.frenzyActive ? 'rgba(249, 115, 22, 0.26)' : `${tier.color}24`;
+      ctx.fillStyle = state.frenzyActive ? 'rgba(249, 115, 22, 0.28)' : 'rgba(253, 224, 71, 0.2)';
       ctx.beginPath();
-      ctx.arc(0, 0, state.frenzyActive ? 78 : isHighTier ? 70 : 64, 0, Math.PI * 2);
+      ctx.arc(0, 0, state.frenzyActive ? 74 : 66, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    ctx.fillStyle = 'rgba(8, 66, 128, 0.78)';
+    // 外圈 24K 金属拉丝金边基座
+    ctx.fillStyle = '#0c5296';
     ctx.beginPath();
     ctx.arc(0, 0, 56, 0, Math.PI * 2);
     ctx.fill();
-    ctx.lineWidth = 2.2;
-    ctx.strokeStyle = state.frenzyActive ? '#fb923c' : isMe ? '#fde047' : 'rgba(186, 230, 253, 0.55)';
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = state.frenzyActive ? '#fb923c' : isMe ? '#fde047' : '#7dd3fc';
+    ctx.stroke();
+
+    // 内圈深海宝石镜面环
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.beginPath();
+    ctx.arc(0, 0, 51, 0, Math.PI * 2);
     ctx.stroke();
 
     // 反向双层机甲能量涡轮环
     if (isMe || isHighTier) {
-      const pulseR = 63 + Math.sin(this.time * (state.frenzyActive ? 12 : 5)) * 2.8;
+      const pulseR = 62 + Math.sin(this.time * (state.frenzyActive ? 12 : 4.5)) * 2.4;
       ctx.save();
       ctx.rotate(this.time * spinSpeed);
       ctx.strokeStyle = state.frenzyActive ? '#fde047' : tier.color;
       ctx.globalAlpha = 0.85;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.4;
       ctx.setLineDash([20, 10, 6, 10]);
       ctx.beginPath();
       ctx.arc(0, 0, pulseR, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.save();
-      ctx.rotate(-this.time * spinSpeed * 1.4);
-      ctx.strokeStyle = '#fef08a';
-      ctx.globalAlpha = 0.48;
-      ctx.lineWidth = 1.4;
-      ctx.setLineDash([10, 22]);
-      ctx.beginPath();
-      ctx.arc(0, 0, pulseR + 5, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }

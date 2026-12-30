@@ -79,12 +79,12 @@
         </div>
       </div>
 
-      <!-- 左侧高燃实时滚分 JACKPOT 彩金池徽章 -->
+      <!-- 左侧皇家金红 JACKPOT 彩金宝库徽章 -->
       <div id="ui-jackpot-card" class="jackpot-crest">
         <div class="jackpot-sheen"></div>
         <div class="jackpot-head">
-          <span class="jackpot-dot"></span>
-          <span>JACKPOT 彩金池</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="#fef08a"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3H5v-1.5h14V19z"/></svg>
+          <span>全桌彩金池 JACKPOT</span>
         </div>
         <strong class="jackpot-value" id="ui-jackpot-num">8,886,420</strong>
         <div class="jackpot-sub">神龙 300x · 最高千万爆金</div>
@@ -325,6 +325,7 @@
               <div class="arena-cards-grid">
                 <div class="arena-card arena-coral" data-arena-code="8888">
                   <div class="arena-bg" style="background-image:url('./assets/bg/coral_reef.png')"></div>
+                  <img class="arena-creature-art art-mermaid" src="./assets/sprites/mermaid.png" alt="深海美人鱼" />
                   <div class="arena-overlay">
                     <div class="arena-top-row">
                       <span class="arena-badge cyan">新手爆金</span>
@@ -332,7 +333,7 @@
                     </div>
                     <div class="arena-info">
                       <h3>珊瑚浅湾 · 欢乐场</h3>
-                      <p>推荐 10~100炮 · 街机抢鱼 · 节奏明快轻松涨金</p>
+                      <p>10~100炮 · 美人鱼赐福清冷却 · 轻松涨金</p>
                     </div>
                     <div class="arena-foot">
                       <span class="arena-code">房号 8888</span>
@@ -343,6 +344,7 @@
 
                 <div class="arena-card arena-ruins" data-arena-code="6666">
                   <div class="arena-bg" style="background-image:url('./assets/bg/atlantis.jpg')"></div>
+                  <img class="arena-creature-art art-toad" src="./assets/sprites/goldtoad.png" alt="聚宝黄金蟾" />
                   <div class="arena-overlay">
                     <div class="arena-top-row">
                       <span class="arena-badge purple">奇遇频发</span>
@@ -350,18 +352,18 @@
                     </div>
                     <div class="arena-info">
                       <h3>深海遗迹 · 千炮场</h3>
-                      <p>推荐 50~500炮 · 街机抢鱼 · 美人鱼/金蟾高能出没</p>
+                      <p>50~500炮 · 黄金蟾暴击吐宝 · 极速抢鱼</p>
                     </div>
                     <div class="arena-foot">
                       <span class="arena-code">房号 6666</span>
-                      <button class="arena-enter-btn" data-join-code="6666">立即出战</button>
+                      <button class="arena-enter-btn purple" data-join-code="6666">千炮出战</button>
                     </div>
                   </div>
                 </div>
 
                 <div class="arena-card arena-dragon" data-arena-code="9999">
                   <div class="arena-bg" style="background-image:url('./assets/bg/reef_photo.jpg')"></div>
-                  <img class="arena-dragon-art" src="./assets/sprites/shenlong.png" alt="东海黄金神龙" />
+                  <img class="arena-creature-art art-dragon" src="./assets/sprites/shenlong.png" alt="东海黄金神龙" />
                   <div class="arena-overlay">
                     <div class="arena-top-row">
                       <span class="arena-badge gold">300倍神龙 · 合作分红</span>
@@ -369,7 +371,7 @@
                     </div>
                     <div class="arena-info">
                       <h3>神龙禁域 · 至尊场</h3>
-                      <p>推荐 100~1000炮 · 合作分红 · 齐心屠龙狂爆千万金</p>
+                      <p>100~1000炮 · 齐心屠龙狂爆千万彩金</p>
                     </div>
                     <div class="arena-foot">
                       <span class="arena-code">房号 9999</span>
@@ -397,7 +399,7 @@
               <div class="lobby-card">
                 <h3>创建 6 人好友专属房</h3>
                 <div class="form-field">
-                  <input id="input-room-name" type="text" maxlength="18" placeholder="自定义房间名称，如：周末千炮包场" />
+                  <input id="input-room-name" type="text" maxlength="18" placeholder="输入房间名（如：周末千炮房）" />
                 </div>
 
                 <div class="mode-radio-cards">

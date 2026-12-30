@@ -83,6 +83,9 @@ export class ClientGame {
     this.activeEvent = null;
     this.goldRainAcc = 0;
 
+    // 主大厅实景动态展示鱼群（未进房间时在 3D 大厅背后优雅巡游，一进页面即惊艳！）
+    this.lobbyShowcaseFishes = this._buildLobbyShowcaseFishes();
+
     this.mySkills = {
       freeze: { active: 0, cd: 0 },
       lock: { active: 0, cd: 0 },
@@ -1082,16 +1085,30 @@ export class ClientGame {
     ctx.rect(0, 0, STAGE.WIDTH, STAGE.HEIGHT);
     ctx.clip();
 
-    // 单帧只计算一次所有存活鱼的轨迹坐标与分层排序，阴影/鱼体/锁定准星三处直接复用（零重复计算）
+    // 单帧只计算一次所有存活鱼的轨迹坐标与分层排序（大厅模式自动展示 3D 神话鱼群巡游！）
     const activeItems = [];
     const fishPoses = new Map();
-    for (const fish of this.fishes.values()) {
-      const spec = FISH_BY_ID[fish.specId];
-      if (!spec) continue;
-      const pose = evaluateFishPose(fish, this.oceanTime);
-      if (!pose.active) continue;
-      activeItems.push({ fish, spec, pose });
-      fishPoses.set(fish.uid, pose);
+    if (this.inRoom) {
+      for (const fish of this.fishes.values()) {
+        const spec = FISH_BY_ID[fish.specId];
+        if (!spec) continue;
+        const pose = evaluateFishPose(fish, this.oceanTime);
+        if (!pose.active) continue;
+        activeItems.push({ fish, spec, pose });
+        fishPoses.set(fish.uid, pose);
+      }
+    } else {
+      for (const sf of this.lobbyShowcaseFishes) {
+        const spec = FISH_BY_ID[sf.specId];
+        if (!spec) continue;
+        const span = STAGE.WIDTH + 460;
+        const rawX = ((sf.baseX + this.swimClock * sf.speed) % span + span) % span;
+        const x = sf.dir > 0 ? rawX - 230 : STAGE.WIDTH + 230 - rawX;
+        const y = sf.baseY + Math.sin(this.swimClock * sf.waveFreq + sf.phase) * sf.waveAmp;
+        const dy = Math.cos(this.swimClock * sf.waveFreq + sf.phase) * sf.waveAmp * sf.waveFreq;
+        const heading = Math.atan2(dy, sf.speed * sf.dir);
+        activeItems.push({ fish: sf, spec, pose: { x, y, heading, active: true } });
+      }
     }
     activeItems.sort((a, b) => a.spec.multiplier - b.spec.multiplier);
 
@@ -1125,15 +1142,17 @@ export class ClientGame {
     }
     this._renderAllBullets(ctx);
 
-    // 6. 6 座重金属机械炮台、专属激光准星、金币筹码柱与好友气泡层
-    this.turretRenderer.renderAllSeats(ctx, {
-      seats: this.seats,
-      mySeatIndex: this.mySeatIndex,
-      hostPlayerId: this.hostPlayerId,
-      fishPoses,
-      activeLasers: this.activeLasers,
-      emotes: this.emotes
-    });
+    // 6. 仅在房间内绘制 6 座重金属炮台与好友互动气泡（主大厅保持 100% 纯净 3D 鱼群海洋背景！）
+    if (this.inRoom) {
+      this.turretRenderer.renderAllSeats(ctx, {
+        seats: this.seats,
+        mySeatIndex: this.mySeatIndex,
+        hostPlayerId: this.hostPlayerId,
+        fishPoses,
+        activeLasers: this.activeLasers,
+        emotes: this.emotes
+      });
+    }
 
     // 7. 闪电链、爆炸冲击波、金币喷泉、奖金飘字与燃血战斗边缘气场
     this.effects.render(ctx);
@@ -1249,6 +1268,28 @@ export class ClientGame {
     }
     candidates.sort((a, b) => b.mult - a.mult);
     return candidates[0]?.uid || null;
+  }
+
+  _buildLobbyShowcaseFishes() {
+    const specs = [
+      { specId: 'shenlong', baseX: 280, baseY: 320, speed: 62, dir: 1, waveAmp: 34, waveFreq: 0.7 },
+      { specId: 'mermaid', baseX: 980, baseY: 220, speed: 54, dir: -1, waveAmp: 28, waveFreq: 0.9 },
+      { specId: 'goldtoad', baseX: 640, baseY: 660, speed: 46, dir: 1, waveAmp: 22, waveFreq: 0.8 },
+      { specId: 'manta', baseX: 1220, baseY: 540, speed: 58, dir: -1, waveAmp: 26, waveFreq: 0.75 },
+      { specId: 'goldshark', baseX: 140, baseY: 580, speed: 70, dir: 1, waveAmp: 24, waveFreq: 0.85 },
+      { specId: 'turtle', baseX: 520, baseY: 190, speed: 42, dir: 1, waveAmp: 16, waveFreq: 0.7 },
+      { specId: 'angelfish', baseX: 860, baseY: 420, speed: 66, dir: -1, waveAmp: 20, waveFreq: 1.1 },
+      { specId: 'clownfish', baseX: 380, baseY: 460, speed: 78, dir: 1, waveAmp: 18, waveFreq: 1.3 },
+      { specId: 'clownfish', baseX: 430, baseY: 495, speed: 78, dir: 1, waveAmp: 18, waveFreq: 1.3 },
+      { specId: 'sardine', baseX: 1120, baseY: 360, speed: 84, dir: -1, waveAmp: 16, waveFreq: 1.4 }
+    ];
+    return specs.map((s, idx) => ({
+      ...s,
+      uid: 9000 + idx,
+      hitFlash: 0,
+      puffUntil: 0,
+      phase: idx * 1.1
+    }));
   }
 
   _syncHud() {
