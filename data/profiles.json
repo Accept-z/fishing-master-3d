@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T07:42:41.799Z",
+  "updatedAt": "2026-12-30T07:42:53.809Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
@@ -18,52 +18,52 @@
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
       "nickname": "深海猎手938",
-      "coins": 3140060,
-      "level": 10,
-      "xp": 152,
-      "totalCaught": 258,
-      "totalEarned": 3493030,
+      "coins": 3899710,
+      "level": 11,
+      "xp": 518,
+      "totalCaught": 385,
+      "totalEarned": 4380030,
       "bestSingleWin": 360000,
       "fishStats": {
         "sardine": {
-          "caught": 84,
-          "gold": 249030
+          "caught": 136,
+          "gold": 405030
         },
         "manta": {
           "caught": 4,
           "gold": 150000
         },
         "clownfish": {
-          "caught": 49,
-          "gold": 98000
+          "caught": 91,
+          "gold": 182000
         },
         "angler": {
-          "caught": 11,
-          "gold": 270000
+          "caught": 16,
+          "gold": 378000
         },
         "angelfish": {
-          "caught": 32,
-          "gold": 328000
+          "caught": 37,
+          "gold": 376000
         },
         "turtle": {
-          "caught": 25,
-          "gold": 348000
+          "caught": 27,
+          "gold": 384000
         },
         "bombcrab": {
-          "caught": 8,
-          "gold": 440000
+          "caught": 12,
+          "gold": 600000
         },
         "jellyfish": {
-          "caught": 5,
-          "gold": 180000
+          "caught": 8,
+          "gold": 270000
         },
         "puffer": {
-          "caught": 30,
-          "gold": 150000
+          "caught": 42,
+          "gold": 210000
         },
         "swordfish": {
-          "caught": 3,
-          "gold": 180000
+          "caught": 4,
+          "gold": 225000
         },
         "mermaid": {
           "caught": 3,
@@ -74,8 +74,8 @@
           "gold": 250000
         },
         "goldshark": {
-          "caught": 1,
-          "gold": 100000
+          "caught": 2,
+          "gold": 200000
         },
         "kraken": {
           "caught": 1,
@@ -87,53 +87,53 @@
         }
       },
       "lastDailyClaim": "",
-      "updatedAt": 1798616561765
+      "updatedAt": 1798616573643
     },
     "FM-CTHC-KY7Y": {
       "playerId": "FM-CTHC-KY7Y",
       "nickname": "深海猎手278",
-      "coins": 27880,
-      "level": 4,
-      "xp": 192,
-      "totalCaught": 56,
-      "totalEarned": 7100,
-      "bestSingleWin": 1000,
+      "coins": 34250,
+      "level": 5,
+      "xp": 332,
+      "totalCaught": 102,
+      "totalEarned": 13180,
+      "bestSingleWin": 3000,
       "fishStats": {
         "sardine": {
-          "caught": 18,
-          "gold": 600
+          "caught": 44,
+          "gold": 1380
         },
         "turtle": {
-          "caught": 7,
-          "gold": 1080
+          "caught": 9,
+          "gold": 1440
         },
         "clownfish": {
-          "caught": 9,
-          "gold": 180
+          "caught": 19,
+          "gold": 380
         },
         "angelfish": {
-          "caught": 11,
-          "gold": 1200
+          "caught": 14,
+          "gold": 1680
         },
         "puffer": {
-          "caught": 5,
-          "gold": 250
+          "caught": 7,
+          "gold": 350
         },
         "jellyfish": {
           "caught": 1,
           "gold": 900
         },
         "angler": {
-          "caught": 1,
-          "gold": 540
+          "caught": 2,
+          "gold": 900
         },
         "bombcrab": {
           "caught": 1,
           "gold": 400
         },
         "goldshark": {
-          "caught": 1,
-          "gold": 1000
+          "caught": 2,
+          "gold": 4000
         },
         "manta": {
           "caught": 1,
@@ -142,10 +142,14 @@
         "swordfish": {
           "caught": 1,
           "gold": 450
+        },
+        "mermaid": {
+          "caught": 1,
+          "gold": 800
         }
       },
       "lastDailyClaim": "",
-      "updatedAt": 1798616561615
+      "updatedAt": 1798616572711
     }
   }
 }
