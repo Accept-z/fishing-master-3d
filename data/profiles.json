@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T07:37:13.776Z",
+  "updatedAt": "2026-12-30T07:41:56.137Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
@@ -14,6 +14,19 @@
       "fishStats": {},
       "lastDailyClaim": "2026-12-30",
       "updatedAt": 1798616233313
+    },
+    "FM-SWVY-V8MB": {
+      "playerId": "FM-SWVY-V8MB",
+      "nickname": "深海猎手938",
+      "coins": 20000,
+      "level": 1,
+      "xp": 0,
+      "totalCaught": 0,
+      "totalEarned": 0,
+      "bestSingleWin": 0,
+      "fishStats": {},
+      "lastDailyClaim": "",
+      "updatedAt": 1798616504138
     }
   }
 }
