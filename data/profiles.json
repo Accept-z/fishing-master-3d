@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T07:44:30.624Z",
+  "updatedAt": "2026-12-30T07:44:43.125Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
@@ -47,56 +47,56 @@
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
       "nickname": "深海猎手938",
-      "coins": 14817460,
-      "level": 21,
-      "xp": 442,
-      "totalCaught": 1298,
-      "totalEarned": 16314030,
-      "bestSingleWin": 450000,
+      "coins": 16520760,
+      "level": 22,
+      "xp": 609,
+      "totalCaught": 1413,
+      "totalEarned": 18071030,
+      "bestSingleWin": 600000,
       "fishStats": {
         "sardine": {
-          "caught": 492,
-          "gold": 1473030
+          "caught": 553,
+          "gold": 1656030
         },
         "manta": {
-          "caught": 18,
-          "gold": 600000
+          "caught": 19,
+          "gold": 625000
         },
         "clownfish": {
-          "caught": 312,
-          "gold": 624000
+          "caught": 328,
+          "gold": 656000
         },
         "angler": {
-          "caught": 43,
-          "gold": 972000
+          "caught": 45,
+          "gold": 1026000
         },
         "angelfish": {
-          "caught": 113,
-          "gold": 1192000
+          "caught": 121,
+          "gold": 1272000
         },
         "turtle": {
-          "caught": 78,
-          "gold": 1248000
+          "caught": 85,
+          "gold": 1356000
         },
         "bombcrab": {
-          "caught": 23,
-          "gold": 1240000
+          "caught": 25,
+          "gold": 1320000
         },
         "jellyfish": {
-          "caught": 26,
-          "gold": 870000
+          "caught": 28,
+          "gold": 930000
         },
         "puffer": {
-          "caught": 137,
-          "gold": 685000
+          "caught": 146,
+          "gold": 730000
         },
         "swordfish": {
-          "caught": 18,
-          "gold": 1260000
+          "caught": 20,
+          "gold": 1350000
         },
         "mermaid": {
-          "caught": 12,
-          "gold": 1280000
+          "caught": 16,
+          "gold": 1680000
         },
         "dragonboss": {
           "caught": 1,
@@ -115,12 +115,12 @@
           "gold": 1320000
         },
         "shenlong": {
-          "caught": 1,
-          "gold": 300000
+          "caught": 2,
+          "gold": 900000
         }
       },
       "lastDailyClaim": "",
-      "updatedAt": 1798616670443
+      "updatedAt": 1798616682667
     },
     "FM-CTHC-KY7Y": {
       "playerId": "FM-CTHC-KY7Y",
