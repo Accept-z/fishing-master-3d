@@ -1,15 +1,15 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T08:05:15.128Z",
+  "updatedAt": "2026-12-30T08:07:14.041Z",
   "profiles": {
     "FM-7XW4-XVB5": {
       "playerId": "FM-7XW4-XVB5",
       "nickname": "深海猎手723",
-      "coins": 65850,
-      "level": 8,
-      "xp": 623,
-      "totalCaught": 185,
-      "totalEarned": 30600,
+      "coins": 67620,
+      "level": 9,
+      "xp": 22,
+      "totalCaught": 197,
+      "totalEarned": 31020,
       "bestSingleWin": 2400,
       "fishStats": {
         "angler": {
@@ -17,12 +17,12 @@
           "gold": 3420
         },
         "sardine": {
-          "caught": 40,
-          "gold": 1200
+          "caught": 46,
+          "gold": 1380
         },
         "clownfish": {
-          "caught": 44,
-          "gold": 880
+          "caught": 47,
+          "gold": 940
         },
         "jellyfish": {
           "caught": 5,
@@ -49,16 +49,16 @@
           "gold": 3000
         },
         "puffer": {
-          "caught": 24,
-          "gold": 1200
+          "caught": 26,
+          "gold": 1300
         },
         "mermaid": {
           "caught": 1,
           "gold": 1600
         },
         "angelfish": {
-          "caught": 17,
-          "gold": 1920
+          "caught": 18,
+          "gold": 2000
         },
         "swordfish": {
           "caught": 3,
@@ -70,7 +70,7 @@
         }
       },
       "lastDailyClaim": "2026-12-30",
-      "updatedAt": 1798617909503
+      "updatedAt": 1798618032644
     },
     "FM-SWVY-V8MB": {
       "playerId": "FM-SWVY-V8MB",
